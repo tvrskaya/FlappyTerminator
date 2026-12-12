@@ -9,13 +9,15 @@ public abstract class BaseAttackType : MonoBehaviour
     protected int _damage;
     protected Vector2 _direction;
     protected LayerMask _mask;
-    protected Coroutine _coroutine;
-    
+    private Coroutine _coroutine;
+    private bool _isRunning;
+
     public event Action<BaseAttackType> AttackEnded;
 
-    private void OnDisable()
+    protected virtual void OnDisable()
     {
-        StopCoroutine();
+        StopAttackRoutine();
+        _isRunning = false;
     }
 
     public virtual void Initialize(int damage, Vector2 direction, LayerMask mask)
@@ -27,21 +29,33 @@ public abstract class BaseAttackType : MonoBehaviour
 
     public virtual void Run()
     {
-        if (_coroutine != null)
+        if (_isRunning || !isActiveAndEnabled)
             return;
 
-        _coroutine = StartCoroutine(AttackRoutine());
+        _isRunning = true;
+        Coroutine coroutine = StartCoroutine(AttackRoutine());
+
+        if (_isRunning)
+            _coroutine = coroutine;
     }
 
     public virtual void Stop()
     {
-        StopCoroutine();
+        if (!_isRunning)
+            return;
+
+        StopAttackRoutine();
         EndAttack();
     }
 
     protected abstract IEnumerator AttackRoutine();
 
-    protected virtual void StopCoroutine()
+    protected virtual void OnAttackFinished()
+    {
+        Debug.Log("WARN: not implemented");
+    }
+
+    private void StopAttackRoutine()
     {
         if (_coroutine != null)
         {
@@ -52,6 +66,13 @@ public abstract class BaseAttackType : MonoBehaviour
 
     protected void EndAttack()
     {
+        if (!_isRunning)
+            return;
+
+        _isRunning = false;
+        _coroutine = null;
+
+        OnAttackFinished();
         AttackEnded?.Invoke(this);
     }
 }

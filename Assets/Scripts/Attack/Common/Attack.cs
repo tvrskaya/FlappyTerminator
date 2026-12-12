@@ -16,6 +16,7 @@ public class Attack : MonoBehaviour
         _attackTypeCreator = attackCreator;
         _damage = damage;
         _cooldown = cooldown;
+        _nextAttackTime = Time.time;
     }
 
     public void PerformAttack()

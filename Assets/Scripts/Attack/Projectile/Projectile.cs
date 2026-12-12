@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
@@ -26,9 +25,17 @@ public class Projectile : BaseAttackType
         _collisionHandler.CollisionDetected += ProcessCollision;
     }
 
-    private void OnDisable()
+    protected override void OnDisable()
     {
         _collisionHandler.CollisionDetected -= ProcessCollision;
+        _rigidbody2D.linearVelocity = Vector2.zero;
+
+        base.OnDisable();
+    }
+
+    protected override void OnAttackFinished()
+    {
+        _rigidbody2D.linearVelocity = Vector2.zero;
     }
 
     public override void Initialize(int damage, Vector2 direction, LayerMask mask)
@@ -42,12 +49,11 @@ public class Projectile : BaseAttackType
         float endTime = Time.time + _lifetime;
         _rigidbody2D.linearVelocity = _direction * _speed;
 
-        while (_hasHit == false && Time.time < endTime)
+        while (!_hasHit && Time.time < endTime)
         {
             yield return null;
         }
 
-        _rigidbody2D.linearVelocity = Vector2.zero;
         EndAttack();
     }
 

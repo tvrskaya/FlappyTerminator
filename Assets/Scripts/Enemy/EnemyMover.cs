@@ -7,15 +7,24 @@ public class EnemyMover : MonoBehaviour
 
     private Coroutine _moveToPointRoutine;
 
+    private void OnDisable()
+    {
+        StopMoving();
+    }
+
     public void MoveToPoint(Transform targetPoint)
+    {
+        StopMoving();
+        _moveToPointRoutine = StartCoroutine(MoveToPointRoutine(targetPoint));
+    }
+
+    private void StopMoving()
     {
         if (_moveToPointRoutine != null)
         {
             StopCoroutine(_moveToPointRoutine);
             _moveToPointRoutine = null;
         }
-
-        _moveToPointRoutine = StartCoroutine(MoveToPointRoutine(targetPoint));
     }
 
     private IEnumerator MoveToPointRoutine(Transform currentTarget)

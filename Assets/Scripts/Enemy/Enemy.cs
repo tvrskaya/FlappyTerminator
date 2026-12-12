@@ -36,6 +36,7 @@ public class Enemy : MonoBehaviour
 
     public void Initialize(AttackTypeCreator attackCreator)
     {
+        _health.Reset();
         _attack.Initialize(attackCreator, _attackStats.Damage, _attackStats.Cooldown);
         
         StartCoroutine(AttackRoutine());
@@ -58,8 +59,6 @@ public class Enemy : MonoBehaviour
 
     private void ProcessHealthEnded()
     {
-        _health.HealthEnded -= ProcessHealthEnded;
-
         EnemyDied?.Invoke(this);
     }
 }

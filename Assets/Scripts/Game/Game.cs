@@ -82,7 +82,8 @@ public class Game : MonoBehaviour
 
     private void ProcessBirdDied()
     {
-        Time.timeScale = 0;
+        _bird.StopListeningToInput();
+        Time.timeScale = 0f;
         _endGameScreen.Open();
     }
 }

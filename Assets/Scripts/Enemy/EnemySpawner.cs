@@ -47,7 +47,7 @@ public class EnemySpawner : MonoBehaviour
 
         _enemyPointsHolder.ReleasePointForEnemy(enemy);
 
-        Destroy(enemy.gameObject);
+        _enemyCreator.Release(enemy);
         
         EnemyDied?.Invoke();
     }

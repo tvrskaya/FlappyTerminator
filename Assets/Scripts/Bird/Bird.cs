@@ -36,17 +36,34 @@ public class Bird : MonoBehaviour
 
     private void OnDisable()
     {
+        StopListeningToInput();
+
         _health.HealthEnded -= ProcessHealthEnded;
         _collisionHandler.CollisionDetected -= ProcessCollision;
     }
 
     public void Initialize(InputReader reader)
     {
+        StopListeningToInput();
+
         _inputReader = reader;
 
         _inputReader.AttackPressed += _attack.PerformAttack;
         _inputReader.JumpPressed += _birdMover.Jump;
         _inputReader.JumpPressed += _birdAnimator.PlayFlapAnimation;
+    }
+
+    public void StopListeningToInput()
+    {
+        if (_inputReader == null)
+        {
+            return;
+        }
+
+        _inputReader.AttackPressed -= _attack.PerformAttack;
+        _inputReader.JumpPressed -= _birdMover.Jump;
+        _inputReader.JumpPressed -= _birdAnimator.PlayFlapAnimation;
+        _inputReader = null;
     }
 
     public void Reset()
