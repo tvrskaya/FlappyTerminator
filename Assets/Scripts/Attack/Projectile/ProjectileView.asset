@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af34434b9f6d0154da741a64ce1c285d, type: 3}
+  m_Name: ProjectileView
+  m_EditorClassIdentifier: Assembly-CSharp::AttackView
+  _view: {fileID: 736414785468389715, guid: 3ffdda5ee114b0c4d89de42f405d7d21, type: 3}
