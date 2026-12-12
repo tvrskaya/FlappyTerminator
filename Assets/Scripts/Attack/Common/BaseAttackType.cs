@@ -16,8 +16,7 @@ public abstract class BaseAttackType : MonoBehaviour
 
     protected virtual void OnDisable()
     {
-        StopAttackRoutine();
-        _isRunning = false;
+        Stop();
     }
 
     public virtual void Initialize(int damage, Vector2 direction, LayerMask mask)

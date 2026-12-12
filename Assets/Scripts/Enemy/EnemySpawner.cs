@@ -9,11 +9,22 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private EnemyPointsHolder _enemyPointsHolder;
     [SerializeField] private float _spawnTimer = 2f;
 
+    private Coroutine _spawnRoutine;
+
     public event Action EnemyDied;
 
-    private void Start()
+    private void OnEnable()
     {
-        StartCoroutine(EnemySpawnRoutine());
+        _spawnRoutine = StartCoroutine(EnemySpawnRoutine());
+    }
+
+    private void OnDisable()
+    {
+        if (_spawnRoutine != null)
+        {
+            StopCoroutine(_spawnRoutine);
+            _spawnRoutine = null;
+        }
     }
 
     private IEnumerator EnemySpawnRoutine()

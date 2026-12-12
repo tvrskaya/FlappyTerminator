@@ -50,6 +50,6 @@ public class Attack : MonoBehaviour
     {
         attackType.AttackEnded -= ProcessAttackEnded;
 
-        _attackTypeCreator.Release(attackType);
+        _attackTypeCreator.ReturnCompletedAttack(attackType);
     }
 }

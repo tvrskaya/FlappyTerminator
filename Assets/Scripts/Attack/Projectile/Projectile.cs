@@ -28,13 +28,13 @@ public class Projectile : BaseAttackType
     protected override void OnDisable()
     {
         _collisionHandler.CollisionDetected -= ProcessCollision;
-        _rigidbody2D.linearVelocity = Vector2.zero;
 
         base.OnDisable();
     }
 
     protected override void OnAttackFinished()
     {
+        _hasHit = true;
         _rigidbody2D.linearVelocity = Vector2.zero;
     }
 

@@ -27,7 +27,7 @@ public class InputReader : MonoBehaviour
 
     private void ProcessJump()
     {
-        if (_jumpAction.IsPressed())
+        if (_jumpAction.WasPressedThisFrame())
         {
             JumpPressed?.Invoke();
         }
