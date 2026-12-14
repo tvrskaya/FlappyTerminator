@@ -90,6 +90,11 @@ public class FlockMember : MonoBehaviour
         _birdAnimator.PlayFlapAnimation();
     }
 
+    internal void SetVisualRotation(Quaternion rotation)
+    {
+        _birdAnimator.transform.localRotation = rotation;
+    }
+
     private void Die()
     {
         if (_isDead)

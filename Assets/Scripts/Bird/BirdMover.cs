@@ -15,6 +15,8 @@ public class BirdMover : MonoBehaviour
     private Quaternion _maxRotation;
     private Quaternion _minRotation;
 
+    internal Quaternion VisualRotation => _renderer.transform.localRotation;
+
     private void Awake()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();

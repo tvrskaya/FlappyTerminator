@@ -12,11 +12,13 @@ public class Flock : MonoBehaviour
 
     private readonly List<FlockMember> _members = new List<FlockMember>();
     private Rigidbody2D _leaderBody;
+    private BirdMover _leaderMover;
     private bool _leaderDied;
 
     private void Awake()
     {
         _leaderBody = _leader.GetComponent<Rigidbody2D>();
+        _leaderMover = _leader.GetComponent<BirdMover>();
     }
 
     private void OnEnable()
@@ -44,6 +46,14 @@ public class Flock : MonoBehaviour
         }
     }
 
+    private void LateUpdate()
+    {
+        Quaternion rotation = _leaderMover.VisualRotation;
+
+        foreach (FlockMember member in _members)
+            member.SetVisualRotation(rotation);
+    }
+
     public void TryRecruit(FlockMember recruit, Collider2D contact)
     {
         if (_leaderDied || !isActiveAndEnabled || Time.timeScale == 0f || recruit.IsRecruited)
@@ -54,6 +64,7 @@ public class Flock : MonoBehaviour
             return;
 
         recruit.Join(_leader.gameObject.layer, _projectileCreator, _attackStats);
+        recruit.SetVisualRotation(_leaderMover.VisualRotation);
         _members.Add(recruit);
     }
 
@@ -67,8 +78,13 @@ public class Flock : MonoBehaviour
         if (_leaderDied)
             return;
 
+        Quaternion rotation = _leaderMover.VisualRotation;
+
         foreach (FlockMember member in _members)
+        {
+            member.SetVisualRotation(rotation);
             member.PlayFlapAnimation();
+        }
     }
 
     private void StopRecruiting()
@@ -81,7 +97,12 @@ public class Flock : MonoBehaviour
         if (_leaderDied || Time.timeScale == 0f)
             return;
 
+        Quaternion rotation = _leaderMover.VisualRotation;
+
         foreach (FlockMember member in _members)
+        {
+            member.SetVisualRotation(rotation);
             member.FireVolleyShot(direction);
+        }
     }
 }
