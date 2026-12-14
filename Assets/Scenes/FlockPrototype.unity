@@ -751,6 +751,7 @@ GameObject:
   - component: {fileID: 503497335}
   - component: {fileID: 503497334}
   - component: {fileID: 503497333}
+  - component: {fileID: 503497338}
   m_Layer: 0
   m_Name: Recruit 2
   m_TagString: Untagged
@@ -772,6 +773,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlockMember
   _flock: {fileID: 1363567317}
   _birdAnimator: {fileID: 222644568}
+  _attack: {fileID: 503497338}
   _driftSpeed: 2
 --- !u!114 &503497334
 MonoBehaviour:
@@ -865,6 +867,22 @@ Transform:
   - {fileID: 222644572}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &503497338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 503497332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2940c89a2ec240341b9b1411dcd8d024, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Attack
+  _mask:
+    serializedVersion: 2
+    m_Bits: 128
+  _attackPoint: {fileID: 340382757}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -1332,6 +1350,7 @@ GameObject:
   - component: {fileID: 608558057}
   - component: {fileID: 608558056}
   - component: {fileID: 608558055}
+  - component: {fileID: 608558060}
   m_Layer: 0
   m_Name: Recruit 1
   m_TagString: Untagged
@@ -1353,6 +1372,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlockMember
   _flock: {fileID: 1363567317}
   _birdAnimator: {fileID: 744275065}
+  _attack: {fileID: 608558060}
   _driftSpeed: 2
 --- !u!114 &608558056
 MonoBehaviour:
@@ -1446,6 +1466,22 @@ Transform:
   - {fileID: 744275069}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &608558060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 608558054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2940c89a2ec240341b9b1411dcd8d024, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Attack
+  _mask:
+    serializedVersion: 2
+    m_Bits: 128
+  _attackPoint: {fileID: 192173911}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -1941,6 +1977,7 @@ GameObject:
   - component: {fileID: 980755522}
   - component: {fileID: 980755521}
   - component: {fileID: 980755520}
+  - component: {fileID: 980755525}
   m_Layer: 0
   m_Name: Recruit 3
   m_TagString: Untagged
@@ -1962,6 +1999,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlockMember
   _flock: {fileID: 1363567317}
   _birdAnimator: {fileID: 1151050198}
+  _attack: {fileID: 980755525}
   _driftSpeed: 2
 --- !u!114 &980755521
 MonoBehaviour:
@@ -2055,6 +2093,22 @@ Transform:
   - {fileID: 1151050202}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &980755525
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 980755519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2940c89a2ec240341b9b1411dcd8d024, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Attack
+  _mask:
+    serializedVersion: 2
+    m_Bits: 128
+  _attackPoint: {fileID: 175589743}
 --- !u!1 &990160405
 GameObject:
   m_ObjectHideFlags: 0
@@ -2459,6 +2513,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Flock
   _leader: {fileID: 1609028827}
+  _leaderAttack: {fileID: 1609028834}
+  _projectileCreator: {fileID: 479465299}
+  _attackStats: {fileID: 11400000, guid: fcb91759485f6c7478bb70444f228ac4, type: 2}
   _horizontalSpacing: 1.5
   _verticalSpacing: 0.9
 --- !u!4 &1363567318
@@ -3365,6 +3422,7 @@ GameObject:
   - component: {fileID: 1937879593}
   - component: {fileID: 1937879592}
   - component: {fileID: 1937879591}
+  - component: {fileID: 1937879596}
   m_Layer: 0
   m_Name: Recruit 4
   m_TagString: Untagged
@@ -3386,6 +3444,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlockMember
   _flock: {fileID: 1363567317}
   _birdAnimator: {fileID: 1651870442}
+  _attack: {fileID: 1937879596}
   _driftSpeed: 2
 --- !u!114 &1937879592
 MonoBehaviour:
@@ -3479,6 +3538,22 @@ Transform:
   - {fileID: 1651870446}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1937879596
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1937879590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2940c89a2ec240341b9b1411dcd8d024, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Attack
+  _mask:
+    serializedVersion: 2
+    m_Bits: 128
+  _attackPoint: {fileID: 1412963118}
 --- !u!1 &1939437978
 GameObject:
   m_ObjectHideFlags: 0

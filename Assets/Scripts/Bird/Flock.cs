@@ -4,6 +4,9 @@ using UnityEngine;
 public class Flock : MonoBehaviour
 {
     [SerializeField] private Bird _leader;
+    [SerializeField] private Attack _leaderAttack;
+    [SerializeField] private AttackTypeCreator _projectileCreator;
+    [SerializeField] private AttackStats _attackStats;
     [SerializeField, Min(0.01f)] private float _horizontalSpacing = 1.5f;
     [SerializeField, Min(0.01f)] private float _verticalSpacing = 0.9f;
 
@@ -20,12 +23,14 @@ public class Flock : MonoBehaviour
     {
         _leader.Jumped += PlayFlapAnimations;
         _leader.BirdDied += StopRecruiting;
+        _leaderAttack.AttackPerformed += FireVolley;
     }
 
     private void OnDisable()
     {
         _leader.Jumped -= PlayFlapAnimations;
         _leader.BirdDied -= StopRecruiting;
+        _leaderAttack.AttackPerformed -= FireVolley;
     }
 
     private void FixedUpdate()
@@ -48,7 +53,7 @@ public class Flock : MonoBehaviour
             (!contact.TryGetComponent(out FlockMember member) || !_members.Contains(member)))
             return;
 
-        recruit.Join(_leader.gameObject.layer);
+        recruit.Join(_leader.gameObject.layer, _projectileCreator, _attackStats);
         _members.Add(recruit);
     }
 
@@ -69,5 +74,14 @@ public class Flock : MonoBehaviour
     private void StopRecruiting()
     {
         _leaderDied = true;
+    }
+
+    private void FireVolley(Vector2 direction)
+    {
+        if (_leaderDied || Time.timeScale == 0f)
+            return;
+
+        foreach (FlockMember member in _members)
+            member.FireVolleyShot(direction);
     }
 }

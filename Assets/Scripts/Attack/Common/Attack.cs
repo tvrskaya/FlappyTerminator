@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Attack : MonoBehaviour
@@ -11,6 +12,8 @@ public class Attack : MonoBehaviour
     private float _cooldown;
     private float _nextAttackTime;
 
+    internal event Action<Vector2> AttackPerformed;
+
     public void Initialize(AttackTypeCreator attackCreator, int damage, float cooldown)
     {
         _attackTypeCreator = attackCreator;
@@ -23,15 +26,19 @@ public class Attack : MonoBehaviour
         if (IsCanAttack() == false)
             return;
 
-        Vector3 attackPosition = _attackPoint.transform.position;
-        Vector3 direction = attackPosition - transform.position;
+        Vector2 direction = _attackPoint.transform.position - transform.position;
+        _nextAttackTime = Time.time + _cooldown;
+        Launch(direction);
+        AttackPerformed?.Invoke(direction);
+    }
+
+    internal void Launch(Vector2 direction)
+    {
         var attackType = _attackTypeCreator.Get();
-        attackType.transform.position = attackPosition;
+        attackType.transform.position = _attackPoint.transform.position;
         attackType.Initialize(_damage, direction, _mask);
 
         attackType.AttackEnded += ProcessAttackEnded;
-
-        _nextAttackTime = Time.time + _cooldown;
 
         attackType.Run();
     }

@@ -5,6 +5,7 @@ public class FlockMember : MonoBehaviour
 {
     [SerializeField] private Flock _flock;
     [SerializeField] private BirdAnimator _birdAnimator;
+    [SerializeField] private Attack _attack;
     [SerializeField, Min(0f)] private float _driftSpeed = 2f;
 
     private Rigidbody2D _body;
@@ -66,11 +67,17 @@ public class FlockMember : MonoBehaviour
         _flock.TryRecruit(this, other);
     }
 
-    public void Join(int playerLayer)
+    internal void Join(int playerLayer, AttackTypeCreator projectileCreator, AttackStats attackStats)
     {
+        _attack.Initialize(projectileCreator, attackStats.Damage, attackStats.Cooldown);
         IsRecruited = true;
         gameObject.layer = playerLayer;
         _body.linearVelocity = Vector2.zero;
+    }
+
+    internal void FireVolleyShot(Vector2 direction)
+    {
+        _attack.Launch(direction);
     }
 
     public void Follow(Vector2 position)
