@@ -8,8 +8,6 @@ Now we have adding birds in flock, damaging flock birds, birds removes on death 
 Work in already created FlockPrototype scene.
 
 For now, focus exclusively on:
-Make player bird follow mouse.
-Make attack on LMB. Birds must continue attacking with their cooldown until mouse is released. 
 
 
 Before implementation, identify unresolved behavioral decisions in these mechanics and discuss them with me.

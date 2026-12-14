@@ -9,6 +9,7 @@ public class Flock : MonoBehaviour
     [SerializeField] private AttackStats _attackStats;
     [SerializeField, Min(0.01f)] private float _horizontalSpacing = 1.5f;
     [SerializeField, Min(0.01f)] private float _verticalSpacing = 0.9f;
+    [SerializeField, Min(0.01f)] private float _slotMoveSpeed = 8f;
 
     private readonly List<FlockMember> _members = new List<FlockMember>();
     private Rigidbody2D _leaderBody;
@@ -35,14 +36,16 @@ public class Flock : MonoBehaviour
 
     private void FixedUpdate()
     {
-        Vector2 anchor = _leaderMover.GetFormationAnchor();
+        Vector2 currentAnchor = _leaderBody.position;
+        Vector2 nextAnchor = _leaderMover.GetFormationAnchor();
+        float maxCorrection = _slotMoveSpeed * Time.fixedDeltaTime;
 
         for (int index = 0; index < _members.Count; index++)
         {
             int row = index / 2 + 1;
             int side = index % 2 == 0 ? 1 : -1;
             var offset = new Vector2(-row * _horizontalSpacing, side * row * _verticalSpacing);
-            _members[index].Follow(anchor + offset);
+            _members[index].MoveToSlot(currentAnchor, nextAnchor, offset, maxCorrection);
         }
     }
 

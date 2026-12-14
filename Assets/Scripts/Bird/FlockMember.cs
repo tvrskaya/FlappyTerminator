@@ -71,9 +71,11 @@ public class FlockMember : MonoBehaviour
         _attack.Launch(direction);
     }
 
-    public void Follow(Vector2 position)
+    internal void MoveToSlot(Vector2 currentAnchor, Vector2 nextAnchor, Vector2 slotOffset, float maxCorrection)
     {
-        _body.position = position;
+        Vector2 currentOffset = _body.position - currentAnchor;
+        Vector2 nextOffset = Vector2.MoveTowards(currentOffset, slotOffset, maxCorrection);
+        _body.MovePosition(nextAnchor + nextOffset);
     }
 
     private void Die()

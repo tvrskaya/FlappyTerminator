@@ -2518,6 +2518,7 @@ MonoBehaviour:
   _attackStats: {fileID: 11400000, guid: fcb91759485f6c7478bb70444f228ac4, type: 2}
   _horizontalSpacing: 1.5
   _verticalSpacing: 0.9
+  _slotMoveSpeed: 8
 --- !u!4 &1363567318
 Transform:
   m_ObjectHideFlags: 0
