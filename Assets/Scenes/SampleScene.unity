@@ -1560,9 +1560,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1609028826}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 86748ece4edd1994fb1d85f1f3872161, type: 3}
+  m_Script: {fileID: 11500000, guid: 0db739bd72994615801fab2a7725a6f9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BirdMover
+  m_EditorClassIdentifier: Assembly-CSharp::BirdJumpMover
   _moveSpeed: 0
   _tapForce: 5
   _rotationSpeed: 2
@@ -1802,7 +1802,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46a8277f6c0802a4b81ac03a0a66a9ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EntityRenderer
-  _sprite: {fileID: -1669130300837374213, guid: 1dfa4413186e693478999698ecab38a4, type: 3}
+  _sprite: {fileID: 0}
+  _entityView: {fileID: 11400000, guid: 42956fc32eb114d41a07cd215478edfa, type: 2}
 --- !u!212 &1752475518
 SpriteRenderer:
   serializedVersion: 3

@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    [SerializeField] private EnemyData _enemyData;
+    [SerializeField] private EntityView _enemyData;
     [SerializeField] private Health _health;
     [SerializeField] private Attack _attack;
     [SerializeField] private AttackStats _attackStats;

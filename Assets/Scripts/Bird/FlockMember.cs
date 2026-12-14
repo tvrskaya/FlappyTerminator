@@ -4,7 +4,6 @@ using UnityEngine;
 public class FlockMember : MonoBehaviour
 {
     [SerializeField] private Flock _flock;
-    [SerializeField] private BirdAnimator _birdAnimator;
     [SerializeField] private Attack _attack;
     [SerializeField, Min(0f)] private float _driftSpeed = 2f;
 
@@ -53,16 +52,8 @@ public class FlockMember : MonoBehaviour
 
     private void ProcessContact(Collider2D other)
     {
-        if (_isDead)
+        if (_isDead || IsRecruited)
             return;
-
-        if (IsRecruited)
-        {
-            if (other.TryGetComponent(out Ground _))
-                Die();
-
-            return;
-        }
 
         _flock.TryRecruit(this, other);
     }
@@ -83,16 +74,6 @@ public class FlockMember : MonoBehaviour
     public void Follow(Vector2 position)
     {
         _body.position = position;
-    }
-
-    public void PlayFlapAnimation()
-    {
-        _birdAnimator.PlayFlapAnimation();
-    }
-
-    internal void SetVisualRotation(Quaternion rotation)
-    {
-        _birdAnimator.transform.localRotation = rotation;
     }
 
     private void Die()

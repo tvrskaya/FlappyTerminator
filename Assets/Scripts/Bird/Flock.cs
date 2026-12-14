@@ -23,35 +23,27 @@ public class Flock : MonoBehaviour
 
     private void OnEnable()
     {
-        _leader.Jumped += PlayFlapAnimations;
         _leader.BirdDied += StopRecruiting;
         _leaderAttack.AttackPerformed += FireVolley;
     }
 
     private void OnDisable()
     {
-        _leader.Jumped -= PlayFlapAnimations;
         _leader.BirdDied -= StopRecruiting;
         _leaderAttack.AttackPerformed -= FireVolley;
     }
 
     private void FixedUpdate()
     {
+        Vector2 anchor = _leaderMover.GetFormationAnchor();
+
         for (int index = 0; index < _members.Count; index++)
         {
             int row = index / 2 + 1;
             int side = index % 2 == 0 ? 1 : -1;
             var offset = new Vector2(-row * _horizontalSpacing, side * row * _verticalSpacing);
-            _members[index].Follow(_leaderBody.position + offset);
+            _members[index].Follow(anchor + offset);
         }
-    }
-
-    private void LateUpdate()
-    {
-        Quaternion rotation = _leaderMover.VisualRotation;
-
-        foreach (FlockMember member in _members)
-            member.SetVisualRotation(rotation);
     }
 
     public void TryRecruit(FlockMember recruit, Collider2D contact)
@@ -64,27 +56,12 @@ public class Flock : MonoBehaviour
             return;
 
         recruit.Join(_leader.gameObject.layer, _projectileCreator, _attackStats);
-        recruit.SetVisualRotation(_leaderMover.VisualRotation);
         _members.Add(recruit);
     }
 
     public void Remove(FlockMember member)
     {
         _members.Remove(member);
-    }
-
-    private void PlayFlapAnimations()
-    {
-        if (_leaderDied)
-            return;
-
-        Quaternion rotation = _leaderMover.VisualRotation;
-
-        foreach (FlockMember member in _members)
-        {
-            member.SetVisualRotation(rotation);
-            member.PlayFlapAnimation();
-        }
     }
 
     private void StopRecruiting()
@@ -97,12 +74,7 @@ public class Flock : MonoBehaviour
         if (_leaderDied || Time.timeScale == 0f)
             return;
 
-        Quaternion rotation = _leaderMover.VisualRotation;
-
         foreach (FlockMember member in _members)
-        {
-            member.SetVisualRotation(rotation);
             member.FireVolleyShot(direction);
-        }
     }
 }
