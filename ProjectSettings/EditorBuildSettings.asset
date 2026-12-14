@@ -8,5 +8,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/FlockPrototype.unity
+    guid: 4f55ccd5f7145a742a9e9af568ce6552
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: bec596a9ed933d34d96b29cc2f4da5c7, type: 3}

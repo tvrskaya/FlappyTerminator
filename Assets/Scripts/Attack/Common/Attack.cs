@@ -23,11 +23,10 @@ public class Attack : MonoBehaviour
         if (IsCanAttack() == false)
             return;
 
+        Vector3 attackPosition = _attackPoint.transform.position;
+        Vector3 direction = attackPosition - transform.position;
         var attackType = _attackTypeCreator.Get();
-
-        attackType.transform.position = transform.position;
-
-        var direction = _attackPoint.transform.position - transform.position;
+        attackType.transform.position = attackPosition;
         attackType.Initialize(_damage, direction, _mask);
 
         attackType.AttackEnded += ProcessAttackEnded;

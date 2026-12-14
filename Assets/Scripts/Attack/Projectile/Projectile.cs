@@ -26,9 +26,10 @@ public class Projectile : BaseAttackType
         _collisionHandler.CollisionDetected += ProcessCollision;
     }
 
-    private void OnDisable()
+    protected override void OnDisable()
     {
         _collisionHandler.CollisionDetected -= ProcessCollision;
+        base.OnDisable();
     }
 
     public override void Initialize(int damage, Vector2 direction, LayerMask mask)

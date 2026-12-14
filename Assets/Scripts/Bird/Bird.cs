@@ -16,6 +16,7 @@ public class Bird : MonoBehaviour
     private BirdMover _birdMover;
 
     public event Action BirdDied;
+    public event Action Jumped;
 
     private void Awake()
     {
@@ -38,15 +39,33 @@ public class Bird : MonoBehaviour
     {
         _health.HealthEnded -= ProcessHealthEnded;
         _collisionHandler.CollisionDetected -= ProcessCollision;
+        DisconnectInput();
     }
 
     public void Initialize(InputReader reader)
     {
+        DisconnectInput();
         _inputReader = reader;
 
         _inputReader.AttackPressed += _attack.PerformAttack;
-        _inputReader.JumpPressed += _birdMover.Jump;
-        _inputReader.JumpPressed += _birdAnimator.PlayFlapAnimation;
+        _inputReader.JumpPressed += Jump;
+    }
+
+    private void DisconnectInput()
+    {
+        if (_inputReader == null)
+            return;
+
+        _inputReader.AttackPressed -= _attack.PerformAttack;
+        _inputReader.JumpPressed -= Jump;
+        _inputReader = null;
+    }
+
+    private void Jump()
+    {
+        _birdMover.Jump();
+        _birdAnimator.PlayFlapAnimation();
+        Jumped?.Invoke();
     }
 
     public void Reset()

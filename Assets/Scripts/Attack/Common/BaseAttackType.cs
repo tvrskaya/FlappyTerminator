@@ -13,7 +13,7 @@ public abstract class BaseAttackType : MonoBehaviour
     
     public event Action<BaseAttackType> AttackEnded;
 
-    private void OnDisable()
+    protected virtual void OnDisable()
     {
         StopCoroutine();
     }
@@ -52,6 +52,7 @@ public abstract class BaseAttackType : MonoBehaviour
 
     protected void EndAttack()
     {
+        _coroutine = null;
         AttackEnded?.Invoke(this);
     }
 }
