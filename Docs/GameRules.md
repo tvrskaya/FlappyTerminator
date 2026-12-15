@@ -18,6 +18,10 @@
 4. If bird collide with enemy bullet, damage is dealt only to this bird in flock.  
 5. Part of birds attack as player attacks synchronously, some birds its just passive and some have their own behaviour not bounded to attack button.
 
+## Enemies
+Enemies appear from the right side of screen and then flying to the left part. When they are out of left side screen, they releases back into spawner.
+Enemies appear in waves, more you play - more enemies in every wave and waves appears more frequently.
+
 ## Birds
 
 ### Pigeon

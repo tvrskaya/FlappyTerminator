@@ -8,7 +8,9 @@ Now we have adding birds in flock, damaging flock birds, birds removes on death 
 Work in already created FlockPrototype scene.
 
 For now, focus exclusively on:
-
+Check Enemies part of GameRules. For now I need enemies waves logic, which is creating same amount of enemies every fixed amount of time.
+Make enemies fly from the right part of the screen to the left. They appeared behind the screensize and goes to behind of the left part.
+Make them be created and released using object spawner.
 
 Before implementation, identify unresolved behavioral decisions in these mechanics and discuss them with me.
 
