@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd233c57b506264998cb5f653596d5b, type: 3}
   m_Name: BatView
   m_EditorClassIdentifier: Assembly-CSharp::EntityView
-  _sprite: {fileID: 0}
-  _animatorController: {fileID: 0}
+  _sprite: {fileID: 1157353605349228301, guid: 63a2b2444d1f4cf408811f452a62eaf2, type: 3}
+  _animatorController: {fileID: 9100000, guid: 32258a31044656644a46a4da7e9040e3, type: 2}
