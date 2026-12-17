@@ -27,7 +27,7 @@ public class Bird : MonoBehaviour
 
     private void Start()
     {
-        _attack.Initialize(_attackTypeCreator, _attackStats.Damage, _attackStats.Cooldown);
+        _attack.Initialize(_attackTypeCreator, _attackStats);
     }
 
     private void OnEnable()

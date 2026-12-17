@@ -37,6 +37,7 @@ public class EnemySpawner : MonoBehaviour
                 enemy.EnemyDied += ProcessEnemyDied;
 
                 enemy.MoveToPoint(enemyPoint.transform);
+                enemy.StartAttacking();
             }
         }
     }

@@ -5,22 +5,23 @@ public class Attack : MonoBehaviour
 {
     [SerializeField] private LayerMask _mask;
     [SerializeField] private AttackPoint _attackPoint;
-    
-    private AttackTypeCreator _attackTypeCreator;
 
-    private int _damage;
-    private float _cooldown;
+    private AttackTypeCreator _attackTypeCreator;
+    private AttackStats _attackStats;
+
     private float _nextAttackTime;
 
-    internal event Action<Vector2> AttackPerformed;
+    public event Action AttackPerformed;
 
-    public void Initialize(AttackTypeCreator attackCreator, int damage, float cooldown)
+    public void Initialize(AttackTypeCreator attackCreator, AttackStats attackStats)
     {
         _attackTypeCreator = attackCreator;
-        _damage = damage;
-        _cooldown = cooldown;
+        _attackStats = attackStats;
         _nextAttackTime = 0f;
     }
+
+    public int Damage => _attackStats.Damage;
+    public float Cooldown => _attackStats.Cooldown;
 
     public void PerformAttack()
     {
@@ -28,16 +29,16 @@ public class Attack : MonoBehaviour
             return;
 
         Vector2 direction = _attackPoint.transform.position - transform.position;
-        _nextAttackTime = Time.time + _cooldown;
+        _nextAttackTime = Time.time + Cooldown;
         Launch(direction);
-        AttackPerformed?.Invoke(direction);
+        AttackPerformed?.Invoke();
     }
 
-    internal void Launch(Vector2 direction)
+    private void Launch(Vector2 direction)
     {
         var attackType = _attackTypeCreator.Get();
         attackType.transform.position = _attackPoint.transform.position;
-        attackType.Initialize(_damage, direction, _mask);
+        attackType.Initialize(Damage, direction, _mask);
 
         attackType.AttackEnded += ProcessAttackEnded;
 

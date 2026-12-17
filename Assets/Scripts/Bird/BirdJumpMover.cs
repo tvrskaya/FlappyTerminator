@@ -27,7 +27,7 @@ public class BirdJumpMover : MonoBehaviour
         view.localRotation = Quaternion.Lerp(view.localRotation, _fallRotation, _rotationSpeed * Time.deltaTime);
     }
 
-    internal void Jump()
+    public void Jump()
     {
         _body.linearVelocity = new Vector2(_moveSpeed, _tapForce);
         _renderer.transform.localRotation = _jumpRotation;

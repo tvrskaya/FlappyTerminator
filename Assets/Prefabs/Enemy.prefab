@@ -108,6 +108,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EntityRenderer
   _sprite: {fileID: 0}
+  _entityView: {fileID: 0}
 --- !u!95 &1721358963070253463
 Animator:
   serializedVersion: 7
@@ -184,6 +185,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4879587258165976655}
   - component: {fileID: 1244841182887511424}
+  - component: {fileID: -8468429523828154773}
   - component: {fileID: 2789357564940884050}
   - component: {fileID: 2069793410709655990}
   - component: {fileID: 268328680803485870}
@@ -227,10 +229,23 @@ MonoBehaviour:
   _enemyData: {fileID: 11400000, guid: 2992c3204e14220438d80352cc789293, type: 2}
   _health: {fileID: 2069793410709655990}
   _attack: {fileID: 268328680803485870}
+  _attackBehaviour: {fileID: -8468429523828154773}
   _attackStats: {fileID: 11400000, guid: 9fa870ecea72fdd4087a5b7c31442fe8, type: 2}
   _renderer: {fileID: 5738142803777758216}
   _mover: {fileID: 2789357564940884050}
   _animator: {fileID: 1721358963070253463}
+--- !u!114 &-8468429523828154773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6447930935237491231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 117778295e5af8e40a6b5ef4668833ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAttackBehaviour
 --- !u!114 &2789357564940884050
 MonoBehaviour:
   m_ObjectHideFlags: 0

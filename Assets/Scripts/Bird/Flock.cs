@@ -3,40 +3,46 @@ using UnityEngine;
 
 public class Flock : MonoBehaviour
 {
-    [SerializeField] private Bird _leader;
-    [SerializeField] private Attack _leaderAttack;
+    [SerializeField] private FlockLeader _leader;
+
+    // TODO: Flock must not have responsibility of bird attack 
     [SerializeField] private AttackTypeCreator _projectileCreator;
     [SerializeField] private AttackStats _attackStats;
+
     [SerializeField, Min(0.01f)] private float _horizontalSpacing = 1.5f;
     [SerializeField, Min(0.01f)] private float _verticalSpacing = 0.9f;
     [SerializeField, Min(0.01f)] private float _slotMoveSpeed = 8f;
 
-    private readonly List<FlockMember> _members = new List<FlockMember>();
-    private Rigidbody2D _leaderBody;
+    private readonly List<FlockSlave> _members = new List<FlockSlave>();
+    // private Rigidbody2D _leaderBody;
     private BirdMover _leaderMover;
     private bool _leaderDied;
 
     private void Awake()
     {
-        _leaderBody = _leader.GetComponent<Rigidbody2D>();
+        // _leaderBody = _leader.GetComponent<Rigidbody2D>();
         _leaderMover = _leader.GetComponent<BirdMover>();
     }
 
     private void OnEnable()
     {
-        _leader.BirdDied += StopRecruiting;
-        _leaderAttack.AttackPerformed += FireVolley;
+        _leader.LeaderAttacked += FireVolley;
+        _leader.MemberDied += StopRecruiting;
+        _leader.NewMemberTouched += ProcessNewFlockMemberTouched;
+        _leader.MakeRecruited();
     }
 
     private void OnDisable()
     {
-        _leader.BirdDied -= StopRecruiting;
-        _leaderAttack.AttackPerformed -= FireVolley;
+        _leader.LeaderAttacked -= FireVolley;
+        _leader.MemberDied -= StopRecruiting;
+        _leader.NewMemberTouched -= ProcessNewFlockMemberTouched;
+        _leader.MakeUnrecruited();
     }
 
     private void FixedUpdate()
     {
-        Vector2 currentAnchor = _leaderBody.position;
+        Vector2 currentAnchor = _leader.transform.position;
         Vector2 nextAnchor = _leaderMover.GetFormationAnchor();
         float maxCorrection = _slotMoveSpeed * Time.fixedDeltaTime;
 
@@ -49,35 +55,52 @@ public class Flock : MonoBehaviour
         }
     }
 
-    public void TryRecruit(FlockMember recruit, Collider2D contact)
+    private void TryRecruit(FlockMember recruit)
     {
+        if (recruit is FlockSlave == false)
+            return;
+
         if (_leaderDied || !isActiveAndEnabled || Time.timeScale == 0f || recruit.IsRecruited)
             return;
 
-        if (contact.attachedRigidbody != _leaderBody &&
-            (!contact.TryGetComponent(out FlockMember member) || !_members.Contains(member)))
-            return;
-
         recruit.Join(_leader.gameObject.layer, _projectileCreator, _attackStats);
-        _members.Add(recruit);
+        recruit.MemberDied += ProcessFlockMemberDied;
+        recruit.NewMemberTouched += ProcessNewFlockMemberTouched;
+
+        _members.Add((FlockSlave)recruit);
     }
 
-    public void Remove(FlockMember member)
+    private void Remove(FlockMember member)
     {
-        _members.Remove(member);
+        if (member is FlockSlave)
+            _members.Remove((FlockSlave)member);
     }
 
-    private void StopRecruiting()
+    private void ProcessFlockMemberDied(FlockMember member)
+    {
+        member.MemberDied -= ProcessFlockMemberDied;
+        member.NewMemberTouched -= ProcessNewFlockMemberTouched;
+        Remove(member);
+    }
+
+    private void ProcessNewFlockMemberTouched(FlockMember member)
+    {
+        TryRecruit(member);
+    }
+
+    private void StopRecruiting(FlockMember _)
     {
         _leaderDied = true;
     }
 
-    private void FireVolley(Vector2 direction)
+    private void FireVolley()
     {
         if (_leaderDied || Time.timeScale == 0f)
             return;
 
-        foreach (FlockMember member in _members)
-            member.FireVolleyShot(direction);
+        Debug.Log("FIRE!!!");
+
+        // foreach (FlockMember member in _members)
+        //     member.FireVolleyShot();
     }
 }

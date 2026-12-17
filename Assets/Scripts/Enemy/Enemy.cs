@@ -7,6 +7,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private EntityView _enemyData;
     [SerializeField] private Health _health;
     [SerializeField] private Attack _attack;
+    [SerializeField] private EnemyAttackBehaviour _attackBehaviour;
     [SerializeField] private AttackStats _attackStats;
     [SerializeField] private EntityRenderer _renderer;
     [SerializeField] private EnemyMover _mover;
@@ -36,9 +37,8 @@ public class Enemy : MonoBehaviour
 
     public void Initialize(AttackTypeCreator attackCreator)
     {
-        _attack.Initialize(attackCreator, _attackStats.Damage, _attackStats.Cooldown);
-        
-        StartCoroutine(AttackRoutine());
+        _attack.Initialize(attackCreator, _attackStats);
+        _attackBehaviour.Initialize(_attack);
     }
 
     public void MoveToPoint(Transform targetPoint)
@@ -46,14 +46,9 @@ public class Enemy : MonoBehaviour
         _mover.MoveToPoint(targetPoint);
     }
 
-    private IEnumerator AttackRoutine()
+    public void StartAttacking()
     {
-        var wait = new WaitForSeconds(_attackStats.Cooldown);
-        while (enabled)
-        {
-            yield return wait;
-            _attack.PerformAttack();
-        }
+        _attackBehaviour.StartAttackingContiniously();
     }
 
     private void ProcessHealthEnded()
