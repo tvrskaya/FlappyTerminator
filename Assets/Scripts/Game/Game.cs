@@ -8,7 +8,7 @@ public class Game : MonoBehaviour
     [SerializeField] private ScoreView _scoreView;
     [SerializeField] private ScoreCounter _scoreCounter;
 
-    [SerializeField] private Bird _bird;
+    [SerializeField] private Bird _playerBird;
     [SerializeField] private InputReader _inputReader;
 
     [SerializeField] private EnemySpawner _enemySpawner;
@@ -20,7 +20,7 @@ public class Game : MonoBehaviour
 
     private void OnEnable()
     {
-        _bird.BirdDied += ProcessBirdDied;
+        _playerBird.BirdDied += ProcessBirdDied;
 
         _enemySpawner.EnemyDied += _scoreCounter.IncrementScore;
         _scoreCounter.ScoreChanged += _scoreView.ProcessScoreUpdated;
@@ -31,7 +31,7 @@ public class Game : MonoBehaviour
 
     private void OnDisable()
     {
-        _bird.BirdDied -= ProcessBirdDied;
+        _playerBird.BirdDied -= ProcessBirdDied;
 
         _enemySpawner.EnemyDied -= _scoreCounter.IncrementScore;
         _scoreCounter.ScoreChanged -= _scoreView.ProcessScoreUpdated;
@@ -65,7 +65,6 @@ public class Game : MonoBehaviour
     {
         Time.timeScale = 1;
         _startScreen.Close();
-        _bird.Initialize(_inputReader);
     }
 
     private void ProcessRestartPressed()

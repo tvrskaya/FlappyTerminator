@@ -23,12 +23,12 @@ public class BirdMover : MonoBehaviour
             _rigidbody2D.MovePosition(GetFormationAnchor());
     }
 
-    internal void SetPointerPosition(Vector2 position)
+    public void SetPointerPosition(Vector2 position)
     {
         _pointerPosition = position;
     }
 
-    internal Vector2 GetFormationAnchor()
+    public Vector2 GetFormationAnchor()
     {
         Vector2 position = _rigidbody2D.position;
         if (_pointerCamera == null || !_pointerPosition.HasValue)

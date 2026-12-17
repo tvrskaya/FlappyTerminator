@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class FlockSlave : FlockMember
 {
+    [SerializeField] protected AttackTypeCreator _attackTypeCreator;
+    [SerializeField] protected AttackStats _attackStats;
+
     private Rigidbody2D _body;
 
     protected override void Awake()
@@ -10,10 +13,21 @@ public class FlockSlave : FlockMember
         base.Awake();
     }
 
+    protected override void Start()
+    {
+        _attack.Initialize(_attackTypeCreator, _attackStats);
+        base.Start();
+    }
+
     public void MoveToSlot(Vector2 currentAnchor, Vector2 nextAnchor, Vector2 slotOffset, float maxCorrection)
     {
         Vector2 currentOffset = _body.position - currentAnchor;
         Vector2 nextOffset = Vector2.MoveTowards(currentOffset, slotOffset, maxCorrection);
         _body.MovePosition(nextAnchor + nextOffset);
+    }
+
+    public void Attack()
+    {
+        _attack.PerformAttack();
     }
 }

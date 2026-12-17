@@ -3,8 +3,9 @@ using UnityEngine;
 
 public class FlockMember : MonoBehaviour, IInteractable
 {
-    private Health _health;
-    private InteractableCollisionHandler _collisionHandler;
+    protected Health _health;
+    protected Attack _attack;
+    protected InteractableCollisionHandler _collisionHandler;
 
     public event Action<FlockMember> NewMemberTouched;
 
@@ -13,7 +14,12 @@ public class FlockMember : MonoBehaviour, IInteractable
     protected virtual void Awake()
     {
         _health = GetComponent<Health>();
+        _attack = GetComponent<Attack>();
         _collisionHandler = GetComponent<InteractableCollisionHandler>();
+    }
+
+    protected virtual void Start()
+    {
     }
 
     public bool IsRecruited { get; protected set; }
@@ -30,7 +36,7 @@ public class FlockMember : MonoBehaviour, IInteractable
         _collisionHandler.CollisionDetected -= ProcessContact;
     }
 
-    public void Join(int playerLayer, AttackTypeCreator projectileCreator, AttackStats attackStats)
+    public void Join(int playerLayer)
     {
         if (IsRecruited)
             return;

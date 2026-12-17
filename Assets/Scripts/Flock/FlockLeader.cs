@@ -2,15 +2,7 @@ using System;
 
 public class FlockLeader : FlockMember
 {
-    private Attack _attack;
-
     public event Action LeaderAttacked;
-
-    protected override void Awake()
-    {
-        _attack = GetComponent<Attack>();
-        base.Awake();
-    }
 
     protected override void OnEnable()
     {
