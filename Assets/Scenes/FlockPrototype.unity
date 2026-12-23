@@ -1839,7 +1839,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1363567316}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9b885627dab356843b32803d6ff39995, type: 3}
+  m_Script: {fileID: 11500000, guid: cc759c14019cacf4f805024f8a59836c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Flock
   _leader: {fileID: 1609028836}
@@ -1872,6 +1872,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1609028832}
+  - component: {fileID: 2131304766}
   - component: {fileID: 1609028827}
   - component: {fileID: 1609028830}
   - component: {fileID: 1609028835}
@@ -1896,9 +1897,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1609028826}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4181ced3c724cbc4d975f40862491bc0, type: 3}
+  m_Script: {fileID: 11500000, guid: d942b5b88da185c44869a798203cec65, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Bird
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerBird
   _attack: {fileID: 1609028834}
   _attackTypeCreator: {fileID: 479465299}
   _attackStats: {fileID: 11400000, guid: fcb91759485f6c7478bb70444f228ac4, type: 2}
@@ -2845,7 +2846,6 @@ GameObject:
   - component: {fileID: 2131304765}
   - component: {fileID: 2131304764}
   - component: {fileID: 2131304767}
-  - component: {fileID: 2131304766}
   m_Layer: 0
   m_Name: Game
   m_TagString: Untagged
@@ -2893,7 +2893,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2131304763}
+  m_GameObject: {fileID: 1609028826}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: da4c9fc5b036c014885b7aed9130f41f, type: 3}
