@@ -22,6 +22,8 @@
 - Introduce interfaces when more than one realization of the same functionality is needed.
 - If a rule blocks the implementation, stop and report the conflict. Do not work around it.
 - Components do not process collisions, they use separated component for that which sends events.
+- Action events always public. Entity maintainer is responsible for controll those events.
+
 
 ## Workflow
 1. Analyze the requested feature and existing implementation.
@@ -38,3 +40,137 @@
 - Controllability over autonomy.
 - Small, reversible changes over large rewrites.
 - Explicit requirements over inferred intentions.
+
+
+## Good code examples:
+1. Events using
+
+Systems has chains of events:
+
+public class EnemyWaves : MonoBehaviour
+{
+    [SerializeField] private EnemyCreator _enemyPool;
+
+    [SerializeField] private float _wavesCreationFrequency;
+    [SerializeField] private int _enemyAmountInWave;
+
+    public event Action EnemyKilled;
+
+    private IEnumerator EnemyCreatorRoutine()
+    {
+        var wait = new WaitForSeconds(_wavesCreationFrequency);
+
+        while (enabled)
+        {
+            return wait;
+
+            for (int i = 0; i < _enemyAmountInWave; ++i)
+            {
+                var enemy = _enemyPool.Get();
+                // init enemy
+                enemy.EnemyDied += ProcessEnemyDied;
+            }
+        }
+    }
+
+    private void ProcessEnemyDied(Enemy enemy)
+    {
+        enemy.EnemyDied -= ProcessEnemyDied;
+        EnemyKilled?.Invoke();
+        _enemyPool.Release(enemy);
+    }
+}
+
+public class Enemy : MonoBehaviour
+{
+    private Health _health;
+
+    public event Action<Enemy> EnemyDied;
+
+    private void OnEnable()
+    {
+        _health.HealthEnded += ProcessHealthEnded;
+    }
+
+    private void OnDisable()
+    {
+        _health.HealthEnded -= ProcessHealthEnded;
+    }
+
+    private void ProcessHealthEnded()
+    {
+        EnemyDied?.Invoke();
+    }
+}
+
+2. Logic bottleneck
+All systems intersected in one place.
+
+public class Game : MonoBehaviour
+{
+    [SerializeField] private ScoreCounter _scoreCounter;
+    [SerializeField] private EnemyWaves _enemyWaves;
+
+    private void OnEnable()
+    {
+        _enemyWaves.EnemyKilled += _scoreCounter.IncrementScore;
+    } 
+
+    private void OnDisable()
+    {
+        _enemyWaves.EnemyKilled -= _scoreCounter.IncrementScore;
+    } 
+}
+
+3. Never use raw GetComponent
+
+public class EnemyMover : MonoBehaviour
+{
+    [SerializeField] private float _moveSpeed;
+
+    private Rigidbody2D _rgbody2d;
+
+    private Coroutine _moveToPointRoutine;
+
+    private void Awake()
+    {
+        _rgbody2d = GetComponent<Rigidbody2D>();
+    }
+
+    public void FlyLeft()
+    {
+        _rgbody2d.linearVelocity = Vector2.left * _moveSpeed;
+    }
+}
+
+4. Never use raw while
+
+public class EnemyWaves : MonoBehaviour
+{
+    private IEnumerator SpawnWaves()
+    {
+        var wait = new WaitForSeconds(_waveInterval);
+
+        while (disable) // NOT WHILE TRUE!!!
+        {
+            yield return wait;
+            SpawnWave();
+        }
+    }
+}
+
+4. Never use yield return new in cycles
+
+public class EnemyWaves : MonoBehaviour
+{
+    private IEnumerator SpawnWaves()
+    {
+        var wait = new WaitForSeconds(_waveInterval); // INIT IT HERE!!!!!!!!!!!
+
+        while (disable)
+        {
+            yield return wait;
+            SpawnWave();
+        }
+    }
+}

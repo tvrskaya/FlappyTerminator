@@ -1,8 +1,7 @@
 using System;
-using System.Collections;
 using UnityEngine;
 
-public class Enemy : MonoBehaviour
+public class Enemy : MonoBehaviour, IInteractable
 {
     [SerializeField] private EntityView _enemyData;
     [SerializeField] private Health _health;
@@ -12,6 +11,8 @@ public class Enemy : MonoBehaviour
     [SerializeField] private EntityRenderer _renderer;
     [SerializeField] private EnemyMover _mover;
     [SerializeField] private Animator _animator;
+
+    private Action<Enemy> _onWaveEnemyKilled;
 
     public event Action<Enemy> EnemyDied;
 
@@ -28,6 +29,7 @@ public class Enemy : MonoBehaviour
     private void OnDisable()
     {
         _health.HealthEnded -= ProcessHealthEnded;
+        _onWaveEnemyKilled = null;
     }
 
     private void Awake()
@@ -46,6 +48,14 @@ public class Enemy : MonoBehaviour
         _mover.MoveToPoint(targetPoint);
     }
 
+    public void StartWaveFlight(float firstShotDelay, Action<Enemy> onKilled)
+    {
+        _onWaveEnemyKilled = onKilled;
+        _health.Reset();
+        _mover.FlyLeft();
+        _attackBehaviour.StartAttackingContiniously(firstShotDelay);
+    }
+
     public void StartAttacking()
     {
         _attackBehaviour.StartAttackingContiniously();
@@ -56,5 +66,6 @@ public class Enemy : MonoBehaviour
         _health.HealthEnded -= ProcessHealthEnded;
 
         EnemyDied?.Invoke(this);
+        _onWaveEnemyKilled?.Invoke(this);
     }
 }

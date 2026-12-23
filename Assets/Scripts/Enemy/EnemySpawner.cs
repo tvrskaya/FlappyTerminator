@@ -2,7 +2,7 @@ using System.Collections;
 using System;
 using UnityEngine;
 
-public class EnemySpawner : MonoBehaviour
+public class EnemySpawner : MonoBehaviour, IEnemyDeathSource
 {
     [SerializeField] private EnemyCreator _enemyCreator;
     [SerializeField] private AttackTypeCreator _attackTypeCreator;

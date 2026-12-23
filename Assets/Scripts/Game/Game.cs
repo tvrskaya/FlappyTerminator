@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Serialization;
 
 public class Game : MonoBehaviour
 {
@@ -8,10 +9,13 @@ public class Game : MonoBehaviour
     [SerializeField] private ScoreView _scoreView;
     [SerializeField] private ScoreCounter _scoreCounter;
 
+    [FormerlySerializedAs("_bird")]
     [SerializeField] private Bird _playerBird;
     [SerializeField] private InputReader _inputReader;
 
-    [SerializeField] private EnemySpawner _enemySpawner;
+    [FormerlySerializedAs("_enemySpawner")]
+    [SerializeField] private MonoBehaviour _enemyDeathPublisher;
+    private IEnemyDeathSource _enemyDeathSource;
 
     [SerializeField] private StartScreen _startScreen;
     [SerializeField] private EndGameScreen _endGameScreen;
@@ -20,9 +24,10 @@ public class Game : MonoBehaviour
 
     private void OnEnable()
     {
+        _enemyDeathSource = (IEnemyDeathSource)_enemyDeathPublisher;
         _playerBird.BirdDied += ProcessBirdDied;
 
-        _enemySpawner.EnemyDied += _scoreCounter.IncrementScore;
+        _enemyDeathSource.EnemyDied += _scoreCounter.IncrementScore;
         _scoreCounter.ScoreChanged += _scoreView.ProcessScoreUpdated;
 
         _startScreen.PlayButtonClicked += ProcessStartPressed;
@@ -33,7 +38,7 @@ public class Game : MonoBehaviour
     {
         _playerBird.BirdDied -= ProcessBirdDied;
 
-        _enemySpawner.EnemyDied -= _scoreCounter.IncrementScore;
+        _enemyDeathSource.EnemyDied -= _scoreCounter.IncrementScore;
         _scoreCounter.ScoreChanged -= _scoreView.ProcessScoreUpdated;
 
         _startScreen.PlayButtonClicked -= ProcessStartPressed;
@@ -81,7 +86,7 @@ public class Game : MonoBehaviour
 
     private void ProcessBirdDied()
     {
-        Time.timeScale = 0;
+        Time.timeScale = 0f;
         _endGameScreen.Open();
     }
 }

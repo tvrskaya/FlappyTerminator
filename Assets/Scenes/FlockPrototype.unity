@@ -1408,9 +1408,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 756125628}
-  - component: {fileID: 756125627}
+  - component: {fileID: 756125630}
+  - component: {fileID: 756125629}
   m_Layer: 0
-  m_Name: EnemyCreator
+  m_Name: EnemyReturningArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1422,7 +1423,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 756125626}
+  m_GameObject: {fileID: 1924483315}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0264f0b9378c60a4cb136840fd47773f, type: 3}
@@ -1440,7 +1441,7 @@ Transform:
   m_GameObject: {fileID: 756125626}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 745.7944, y: 775.638, z: 0}
+  m_LocalPosition: {x: -12, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2522,9 +2523,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1924483317}
+  - component: {fileID: 756125627}
   - component: {fileID: 1924483316}
   m_Layer: 0
-  m_Name: EnemySpawner
+  m_Name: EnemyWaves
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2539,13 +2541,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 1924483315}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f8f7c2637e82cfb43b5ebf184eb64c43, type: 3}
+  m_Script: {fileID: 11500000, guid: f84a4b91f0e44a2aa44142ffe9619625, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  _enemyCreator: {fileID: 756125627}
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyWaves
+  _camera: {fileID: 519420031}
+  _returningArea: {fileID: 756125629}
   _attackTypeCreator: {fileID: 479465299}
-  _enemyPointsHolder: {fileID: 747042628}
-  _spawnTimer: 2
+  _waveInterval: 2
+  _enemiesPerWave: 2
+  _spawnSquareSize: 8
+  _minimumFirstShotDelay: 0.25
+  _maximumFirstShotDelay: 1
 --- !u!4 &1924483317
 Transform:
   m_ObjectHideFlags: 0
@@ -2555,11 +2561,11 @@ Transform:
   m_GameObject: {fileID: 1924483315}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 12.23, y: -0.54, z: 10}
+  m_LocalPosition: {x: 12.23, y: -0.54, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 519420032}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1939437978
 GameObject:
@@ -2861,9 +2867,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game
   _scoreView: {fileID: 990160409}
   _scoreCounter: {fileID: 2131304767}
-  _bird: {fileID: 1609028827}
+  _playerBird: {fileID: 1609028827}
   _inputReader: {fileID: 2131304766}
-  _enemySpawner: {fileID: 1924483316}
+  _enemyDeathPublisher: {fileID: 1924483316}
   _startScreen: {fileID: 1979252966}
   _endGameScreen: {fileID: 85504728}
 --- !u!4 &2131304765
@@ -3027,6 +3033,64 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2134629235}
   m_CullTransparentMesh: 1
+--- !u!114 &756125629
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 756125626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fec9d12414d9405190a41b1edc6a9c10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyReturningArea
+--- !u!61 &756125630
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 756125626}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 2, y: 13.25}
+  m_EdgeRadius: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

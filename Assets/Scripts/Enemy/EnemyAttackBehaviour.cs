@@ -12,16 +12,22 @@ public class EnemyAttackBehaviour : MonoBehaviour
 
     public void StartAttackingContiniously()
     {
-        StartCoroutine(AttackRoutine());
+        StartAttackingContiniously(_attack.Cooldown);
     }
 
-    private IEnumerator AttackRoutine()
+    public void StartAttackingContiniously(float firstShotDelay)
     {
+        StartCoroutine(AttackRoutine(firstShotDelay));
+    }
+
+    private IEnumerator AttackRoutine(float firstShotDelay)
+    {
+        yield return new WaitForSeconds(firstShotDelay);
         var wait = new WaitForSeconds(_attack.Cooldown);
         while (enabled)
         {
-            yield return wait;
             _attack.PerformAttack();
+            yield return wait;
         }
     }
 }
