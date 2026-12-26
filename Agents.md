@@ -35,6 +35,7 @@
 7. Wait for approval before modifying code.
 8. Implement only the approved scope.
 9. Report changed files, assumptions, tests and manual verification steps.
+10. Do not inspect files from .codexignore without approval for tokens saving reason.
 
 ## Priorities
 - Controllability over autonomy.

@@ -1,11 +1,13 @@
 using UnityEngine;
 
-public class FlockSlave : FlockMember
+public class FlockSlave : FlockMember, IFlockFormationMember
 {
     [SerializeField] protected AttackTypeCreator _attackTypeCreator;
     [SerializeField] protected AttackStats _attackStats;
 
     private Rigidbody2D _body;
+
+    Vector2 IFlockFormationMember.Position => _body.position;
 
     protected override void Awake()
     {
