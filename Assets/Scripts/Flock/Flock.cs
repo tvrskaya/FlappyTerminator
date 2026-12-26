@@ -1,22 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Flock : MonoBehaviour
+public class Flock : MonoBehaviour, IFlockFormationSource
 {
     [SerializeField] private FlockLeader _leader;
 
-    [SerializeField, Min(0.01f)] private float _horizontalSpacing = 1.5f;
-    [SerializeField, Min(0.01f)] private float _verticalSpacing = 0.9f;
-    [SerializeField, Min(0.01f)] private float _slotMoveSpeed = 8f;
-
     private readonly List<FlockSlave> _members = new List<FlockSlave>();
-    private BirdMover _leaderMover;
     private bool _leaderDied;
 
-    private void Awake()
-    {
-        _leaderMover = _leader.GetComponent<BirdMover>();
-    }
+    IReadOnlyList<IFlockFormationMember> IFlockFormationSource.Members => _members;
 
     private void OnEnable()
     {
@@ -30,21 +22,6 @@ public class Flock : MonoBehaviour
         _leader.MemberDied -= StopRecruiting;
         _leader.NewMemberTouched -= ProcessNewFlockMemberTouched;
         _leader.MakeUnrecruited();
-    }
-
-    private void FixedUpdate()
-    {
-        Vector2 currentAnchor = _leader.transform.position;
-        Vector2 nextAnchor = _leaderMover.GetFormationAnchor();
-        float maxCorrection = _slotMoveSpeed * Time.fixedDeltaTime;
-
-        for (int index = 0; index < _members.Count; index++)
-        {
-            int row = index / 2 + 1;
-            int side = index % 2 == 0 ? 1 : -1;
-            var offset = new Vector2(-row * _horizontalSpacing, side * row * _verticalSpacing);
-            _members[index].MoveToSlot(currentAnchor, nextAnchor, offset, maxCorrection);
-        }
     }
 
     private void TryRecruit(FlockMember recruit)
